@@ -41,7 +41,7 @@ Here the **map is the structure**. An edge `A → B` means "learn A before B", a
 
 **flash-card-app**
 - SM-2 scheduling with Bad / Neutral / Good ratings, or a manual "review again in *n* days"
-- Content cards (from node notes), exercise cards (from exercise nodes) and graph cards (draw a whole sub-map from memory), with KaTeX math, images and notebooks
+- Content cards (from node notes) and exercise cards (from exercise nodes), with KaTeX math, images and notebooks
 - Daily limit on new cards, statistics, and a freeze mode for time away
 - Printable PDF of today's cards, and "review as of" a past date to enter cards you did on paper
 

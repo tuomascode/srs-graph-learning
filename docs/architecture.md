@@ -64,7 +64,8 @@ src/flash-card-app/
     App.jsx                    # screens: scope picker → mode picker → session → done
     hooks/                     # useGraph (loads /api/graph), useSession (queue + ratings)
     components/                # scope / mode pickers, NotebookView, PrintView
-    components/card/           # CardView (content, exercise and graph cards), ScopeGraph mini-map
+    components/card/           # CardView (content and exercise cards; graph cards, switched off
+                               #   by GRAPH_STUDY_ENABLED in lib/config.js), ScopeGraph mini-map
     components/stats/          # statistics page and tabs
     lib/
       sm2.js                   # SM-2 scheduling
