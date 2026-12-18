@@ -1,0 +1,9 @@
+*venv*
+*cache*
+*pyc*
+.coverage
+*lcov.info
+logs/
+.env
+src/flash-card-app/coverage/
+.claude/settings.local.json

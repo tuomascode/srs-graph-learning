@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/). While the version is 0.x, minor versions may change the content format; such changes are marked **Content format** and come with a migration where possible.
+
+## [Unreleased]
+
+## [0.1.0]
+
+First public release.
+
+### Added
+
+- **graph-app**: concept-map editor for a folder of Markdown notes: nodes, directed edges, nested sub-maps, layouts and saved positions, Markdown + LaTeX notes, pasted images, Jupyter notebook previews, exercise nodes with a full-page editor, undo, keyboard shortcuts, and live reload of outside file changes.
+- **flash-card-app**: SM-2 spaced-repetition review of the sub-maps marked `learningComplete`, with content, exercise and graph cards; new cards in prerequisite (topological) order; daily new-card limit; statistics; freeze mode; printable card sheets; back-dated review sessions.
+- **Content format** (schemaVersion 2): node folders with `index.md`, `graph.json`, `flash-meta.json` and `flash-settings.json`, documented in [docs/content-format.md](docs/content-format.md).
+- `./setup` for first-run setup with a starter map, and `./ds` to run the apps and commit a separate content repo.
+
+### Security
+
+- Both servers listen on `127.0.0.1` only, Flask debug mode is off by default, and file access through both apps is confined to the configured map folder. See [SECURITY.md](SECURITY.md).
+
+[Unreleased]: https://github.com/tuomascode/srs-graph-learning/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/tuomascode/srs-graph-learning/releases/tag/v0.1.0

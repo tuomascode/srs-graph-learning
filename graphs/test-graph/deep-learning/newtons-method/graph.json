@@ -1,0 +1,136 @@
+{
+  "nodes": {
+    "newtons-method-gradient-comparison": {
+      "position": {
+        "x": 74.11586406720845,
+        "y": 70.14242063818057
+      }
+    },
+    "gradient-approximation": {
+      "position": {
+        "x": 143.01162421941854,
+        "y": 184.45281802643458
+      }
+    },
+    "hessian-matrix": {
+      "position": {
+        "x": 77.083386955006,
+        "y": 258.93651024477924
+      }
+    },
+    "jacobian-matrix": {
+      "position": {
+        "x": 143.1266757544291,
+        "y": 245.72330157526955
+      }
+    },
+    "newton-gradient-compare-cost": {
+      "position": {
+        "x": 47.36173881868231,
+        "y": 9.5
+      }
+    },
+    "newton-gradient-compare-direction": {
+      "position": {
+        "x": 112.78728249050255,
+        "y": 14.947940508378991
+      }
+    },
+    "newton-gradient-compare-step": {
+      "position": {
+        "x": 9.5,
+        "y": 64.36218500756814
+      }
+    },
+    "newton-gradient-compare-update": {
+      "position": {
+        "x": 36.04220257397577,
+        "y": 126.01926577182182
+      }
+    },
+    "newton-method-update-rule-derivation": {
+      "position": {
+        "x": 203.48436576332622,
+        "y": 205.2465597486771
+      }
+    },
+    "newtons-method-divergence": {
+      "position": {
+        "x": 254.73820838091257,
+        "y": 110.03362405926224
+      }
+    },
+    "newtons-method-hessian-trick": {
+      "position": {
+        "x": 229.98872421532093,
+        "y": 34.09662735885351
+      }
+    },
+    "newtons-method-in-dl": {
+      "position": {
+        "x": 193.5459863312994,
+        "y": 89.74543959378722
+      }
+    },
+    "newtons-method-learning": {
+      "position": {
+        "x": 132.13188744951668,
+        "y": 117.29813263169724
+      }
+    }
+  },
+  "edges": [
+    {
+      "source": "newtons-method-in-dl",
+      "target": "newtons-method-divergence"
+    },
+    {
+      "source": "newtons-method-learning",
+      "target": "gradient-approximation"
+    },
+    {
+      "source": "newtons-method-learning",
+      "target": "newtons-method-in-dl"
+    },
+    {
+      "source": "newtons-method-learning",
+      "target": "newtons-method-gradient-comparison"
+    },
+    {
+      "source": "gradient-approximation",
+      "target": "jacobian-matrix"
+    },
+    {
+      "source": "jacobian-matrix",
+      "target": "hessian-matrix"
+    },
+    {
+      "source": "newtons-method-gradient-comparison",
+      "target": "newton-gradient-compare-step"
+    },
+    {
+      "source": "newtons-method-gradient-comparison",
+      "target": "newton-gradient-compare-update"
+    },
+    {
+      "source": "newtons-method-gradient-comparison",
+      "target": "newton-gradient-compare-direction"
+    },
+    {
+      "source": "newtons-method-in-dl",
+      "target": "newtons-method-hessian-trick"
+    },
+    {
+      "source": "newtons-method-gradient-comparison",
+      "target": "newton-gradient-compare-cost"
+    },
+    {
+      "source": "gradient-approximation",
+      "target": "hessian-matrix"
+    },
+    {
+      "source": "hessian-matrix",
+      "target": "newton-method-update-rule-derivation"
+    }
+  ]
+}

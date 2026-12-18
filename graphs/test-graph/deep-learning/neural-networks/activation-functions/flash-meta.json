@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "c6581e48-be86-45cc-9555-b6f33f5d91b8",
+  "cards": {
+    "connections": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-22",
+      "seenCount": 0
+    },
+    "content": {
+      "easiness": 2.6,
+      "interval": 1,
+      "repetitions": 1,
+      "nextReview": "2026-05-23",
+      "seenCount": 1
+    },
+    "graph": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-25",
+      "seenCount": 0
+    }
+  },
+  "exercises": {
+    "02-relu-vs-sigmoid.md": {
+      "easiness": 1.96,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-23",
+      "seenCount": 0
+    },
+    "01-sigmoid-derivative.md": {
+      "easiness": 2.36,
+      "interval": 1,
+      "repetitions": 1,
+      "nextReview": "2026-05-23",
+      "seenCount": 1
+    }
+  }
+}

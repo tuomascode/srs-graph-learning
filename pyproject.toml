@@ -1,0 +1,12 @@
+[tool.uv.workspace]
+members = ["src/graph-app"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/graph-app/tests"]
+pythonpath = ["src/graph-app/src"]
+
+[tool.coverage.run]
+source = ["graph_app"]
+
+[tool.coverage.report]
+show_missing = true

@@ -1,0 +1,29 @@
+{
+  "edges": [
+    {
+      "source": "flip-button",
+      "target": "reviewing-content-for-the-first-time"
+    },
+    {
+      "source": "reviewing-content-for-the-first-time",
+      "target": "self-evalution-buttons"
+    },
+    {
+      "source": "self-evalution-buttons",
+      "target": "review-button-availability"
+    },
+    {
+      "source": "review-button-availability",
+      "target": "bad-self-evaluation"
+    },
+    {
+      "source": "bad-self-evaluation",
+      "target": "neutral-self-evaluation-button"
+    },
+    {
+      "source": "neutral-self-evaluation-button",
+      "target": "good-self-evaluation-button"
+    }
+  ],
+  "learningComplete": true
+}

@@ -1,0 +1,286 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC_DIR="$REPO_ROOT/src"
+LOG_DIR="$REPO_ROOT/logs"
+
+GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'
+CYAN='\033[0;36m'; BOLD='\033[1m'; RESET='\033[0m'
+
+# ── Load .env ─────────────────────────────────────────────────────────────────
+
+_load_env() {
+  local env_file="${1:-$REPO_ROOT/.env}"
+  [[ -f "$env_file" ]] || return 0
+  local line key val
+  while IFS= read -r line; do
+    [[ -z "$line" || "${line:0:1}" == "#" || "$line" != *"="* ]] && continue
+    key="${line%%=*}"
+    val="${line#*=}"
+    [[ "${val:0:1}" == '"' ]] && val="${val:1:-1}"
+    [[ "${val:0:1}" == "'" ]] && val="${val:1:-1}"
+    [[ -z "${!key+set}" ]] && export "$key=$val"
+  done < "$env_file"
+}
+_load_env
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+
+GRAPH_PID="$LOG_DIR/graph-app.pid"
+FLASH_PID="$LOG_DIR/flash-card.pid"
+GRAPH_LOG="$LOG_DIR/graph-app.log"
+FLASH_LOG="$LOG_DIR/flash-card.log"
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+_is_running() {
+  [[ -f "$1" ]] && kill -0 "$(cat "$1")" 2>/dev/null
+}
+
+_stop_proc() {
+  local label pid_file="$2"
+  printf -v label "%-12s" "$1"
+  if [[ ! -f "$pid_file" ]]; then
+    echo -e "  ${label}: ${YELLOW}not running${RESET}"; return
+  fi
+  local pid
+  pid=$(cat "$pid_file")
+  rm -f "$pid_file"
+  if kill -0 "$pid" 2>/dev/null; then
+    kill -- -"$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
+    echo -e "  ${label}: ${GREEN}stopped${RESET}"
+  else
+    echo -e "  ${label}: ${YELLOW}was not running (stale pid removed)${RESET}"
+  fi
+}
+
+# ── start ─────────────────────────────────────────────────────────────────────
+
+cmd_start() {
+  local test_mode="${1:-}"
+  local graph_opts="" flash_script="dev"
+  [[ "$test_mode" == "test" ]] && { graph_opts="--test"; flash_script="dev:test"; }
+
+  if [[ "$test_mode" != "test" ]]; then
+    local var
+    for var in GRAPH_APP_MAP_DIR FLASHCARD_MAP_DIR; do
+      if [[ -z "${!var:-}" ]]; then
+        echo -e "${RED}Error: $var is not set.${RESET} Run ./setup <dir> (writes .env), or try ./ds start test." >&2
+        exit 1
+      fi
+      if [[ ! -d "${!var}" ]]; then
+        echo -e "${RED}Error: $var points to a missing directory: ${!var}${RESET}" >&2
+        exit 1
+      fi
+    done
+  fi
+
+  mkdir -p "$LOG_DIR"
+
+  if _is_running "$GRAPH_PID"; then _stop_proc "graph-app" "$GRAPH_PID"; fi
+  if _is_running "$FLASH_PID"; then _stop_proc "flash-card" "$FLASH_PID"; fi
+
+  echo ""
+  echo -e "${BOLD}${CYAN}Starting apps${test_mode:+ (${test_mode} mode)}...${RESET}"
+  echo ""
+
+  setsid bash -c "cd '$REPO_ROOT' && uv run graph-app $graph_opts" >>"$GRAPH_LOG" 2>&1 &
+  local g_pid=$!
+  echo "$g_pid" > "$GRAPH_PID"
+  echo -e "  graph-app      ${GREEN}started${RESET}  pid=$g_pid  →  http://127.0.0.1:8050"
+  echo -e "                 log: $GRAPH_LOG"
+
+  setsid bash -c "cd '$SRC_DIR/flash-card-app' && npm run '$flash_script'" >>"$FLASH_LOG" 2>&1 &
+  local f_pid=$!
+  echo "$f_pid" > "$FLASH_PID"
+  echo -e "  flash-card     ${GREEN}started${RESET}  pid=$f_pid  →  http://localhost:5173"
+  echo -e "                 log: $FLASH_LOG"
+
+  echo ""
+}
+
+# ── stop ──────────────────────────────────────────────────────────────────────
+
+cmd_stop() {
+  echo ""
+  echo -e "${BOLD}${CYAN}Stopping native processes...${RESET}"
+  _stop_proc "graph-app" "$GRAPH_PID"
+  _stop_proc "flash-card" "$FLASH_PID"
+  echo ""
+}
+
+# ── status ────────────────────────────────────────────────────────────────────
+
+cmd_status() {
+  echo ""
+  echo -e "${BOLD}${CYAN}Native processes${RESET}"
+  echo ""
+
+  for spec in "graph-app:$GRAPH_PID:8050" "flash-card:$FLASH_PID:5173"; do
+    local name pf port label
+    IFS=: read -r name pf port <<< "$spec"
+    printf -v label "%-12s" "$name"
+    if [[ -f "$pf" ]]; then
+      local pid
+      pid=$(cat "$pf")
+      if kill -0 "$pid" 2>/dev/null; then
+        echo -e "  ${label}:  ${GREEN}running${RESET}  (pid $pid)  http://localhost:${port}"
+      else
+        echo -e "  ${label}:  ${RED}stopped${RESET}  (stale pid $pid — run ./ds stop to clean up)"
+      fi
+    else
+      echo -e "  ${label}:  ${YELLOW}stopped${RESET}"
+    fi
+  done
+  echo ""
+}
+
+# ── test ──────────────────────────────────────────────────────────────────────
+
+cmd_test() {
+  local py_exit=0 js_exit=0
+
+  echo ""
+  echo -e "${BOLD}${CYAN}══════════════════════════════════════════${RESET}"
+  echo -e "${BOLD}${CYAN}  Tests                                   ${RESET}"
+  echo -e "${BOLD}${CYAN}══════════════════════════════════════════${RESET}"
+
+  echo ""
+  echo -e "${BOLD}▶ Python tests (pytest)${RESET}"
+  echo -e "${CYAN}──────────────────────────────────────────${RESET}"
+  cd "$REPO_ROOT" && uv run pytest || py_exit=$?
+
+  echo ""
+  echo -e "${BOLD}▶ JavaScript tests (vitest)${RESET}"
+  echo -e "${CYAN}──────────────────────────────────────────${RESET}"
+  (cd "$SRC_DIR/flash-card-app" && npm test) || js_exit=$?
+
+  echo ""
+  echo -e "${BOLD}${CYAN}══════════════════════════════════════════${RESET}"
+  echo -e "${BOLD}  Summary${RESET}"
+  echo -e "${CYAN}──────────────────────────────────────────${RESET}"
+
+  if [ $py_exit -eq 0 ]; then
+    echo -e "  Python        ${GREEN}PASS${RESET}"
+  else
+    echo -e "  Python        ${RED}FAIL${RESET}"
+  fi
+
+  if [ $js_exit -eq 0 ]; then
+    echo -e "  JavaScript    ${GREEN}PASS${RESET}"
+  else
+    echo -e "  JavaScript    ${RED}FAIL${RESET}"
+  fi
+
+  echo ""
+  [ $py_exit -eq 0 ] && [ $js_exit -eq 0 ]
+}
+
+# ── shared: validate CONTENT_REPO ─────────────────────────────────────────────
+
+_require_content_repo() {
+  local repo="${CONTENT_REPO:-}"
+  if [[ -z "$repo" ]]; then
+    echo -e "${RED}Error: CONTENT_REPO is not set in .env${RESET}" >&2
+    echo -e "  Add: ${CYAN}CONTENT_REPO=/path/to/your/content-repo${RESET}" >&2
+    exit 1
+  fi
+  if [[ ! -d "$repo/.git" ]]; then
+    echo -e "${RED}Error: CONTENT_REPO='$repo' is not a git repository${RESET}" >&2
+    exit 1
+  fi
+  echo "$repo"
+}
+
+# ── diff ──────────────────────────────────────────────────────────────────────
+
+cmd_diff() {
+  local repo
+  repo=$(_require_content_repo)
+
+  echo ""
+  echo -e "${BOLD}${CYAN}Graph changes${RESET}  ${repo}"
+  echo ""
+
+  local status_out
+  status_out=$(git -C "$repo" status --short)
+  if [[ -z "$status_out" ]]; then
+    echo -e "  ${YELLOW}No uncommitted changes.${RESET}"
+  else
+    local n
+    n=$(echo "$status_out" | wc -l | tr -d ' ')
+    echo -e "  ${BOLD}Uncommitted (${n} file$([ "$n" -eq 1 ] || echo s)):${RESET}"
+    while IFS= read -r line; do
+      echo "    $line"
+    done <<< "$status_out"
+  fi
+
+  local log_out
+  log_out=$(git -C "$repo" log "@{u}..HEAD" --oneline 2>/dev/null || true)
+  if [[ -n "$log_out" ]]; then
+    local m
+    m=$(echo "$log_out" | wc -l | tr -d ' ')
+    echo ""
+    echo -e "  ${BOLD}Unpushed commit$([ "$m" -eq 1 ] || echo s) (${m}):${RESET}"
+    while IFS= read -r line; do
+      echo "    $line"
+    done <<< "$log_out"
+  fi
+
+  echo ""
+}
+
+# ── push ──────────────────────────────────────────────────────────────────────
+
+cmd_push() {
+  local msg="${1:-graph update $(date '+%Y-%m-%d %H:%M')}"
+  local repo
+  repo=$(_require_content_repo)
+
+  echo ""
+  echo -e "${BOLD}${CYAN}Pushing graph changes${RESET}"
+  echo -e "  repo: ${CYAN}$repo${RESET}"
+  echo ""
+
+  git -C "$repo" add -A
+  if git -C "$repo" diff --cached --quiet; then
+    echo -e "  ${YELLOW}Nothing to commit.${RESET}"
+  else
+    git -C "$repo" commit -m "$msg"
+    git -C "$repo" push
+    echo -e "  ${GREEN}Done.${RESET}"
+  fi
+  echo ""
+}
+
+# ── dispatch ──────────────────────────────────────────────────────────────────
+
+cmd="${1:-}"
+[[ $# -gt 0 ]] && shift || true
+
+case "$cmd" in
+  start)  cmd_start "${1:-}" ;;
+  stop)   cmd_stop ;;
+  status) cmd_status ;;
+
+  test)   cmd_test ;;
+  diff)   cmd_diff ;;
+  push)   cmd_push "${1:-}" ;;
+
+  *)
+    echo ""
+    echo -e "${BOLD}Usage:${RESET}  ./ds <command> [args]"
+    echo ""
+    echo -e "${BOLD}Apps${RESET}  (native processes, hot-reload)"
+    echo "  start [test]                    graph-app :8050 + flash-card :5173"
+    echo "  stop                            stop all running apps"
+    echo "  status                          show app status and URLs"
+    echo ""
+    echo -e "${BOLD}General${RESET}"
+    echo "  test                            run Python + JavaScript test suites"
+    echo "  diff                            summarize changed files in CONTENT_REPO"
+    echo "  push [message]                  commit + push graph changes to CONTENT_REPO"
+    echo ""
+    ;;
+esac

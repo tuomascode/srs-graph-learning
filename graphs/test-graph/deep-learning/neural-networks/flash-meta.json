@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "0e1f25c6-b429-46cf-a74d-6dfee4049e73",
+  "cards": {
+    "connections": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-22",
+      "seenCount": 0
+    },
+    "content": {
+      "easiness": 2.6,
+      "interval": 1,
+      "repetitions": 1,
+      "nextReview": "2026-05-23",
+      "seenCount": 1
+    },
+    "graph": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-25",
+      "seenCount": 0
+    }
+  },
+  "exercises": {}
+}

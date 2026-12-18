@@ -1,0 +1,25 @@
+{
+  "nodes": {
+    "learning-paradigms": {
+      "nodeType": "category"
+    }
+  },
+  "edges": [
+    {
+      "source": "backpropagation",
+      "target": "gradient-descent"
+    },
+    {
+      "source": "activation-functions",
+      "target": "backpropagation"
+    },
+    {
+      "source": "gradient-descent",
+      "target": "learning-paradigms"
+    },
+    {
+      "source": "gradient-descent",
+      "target": "some-empty-node"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "679dab9d-7024-4211-bc1a-8ea6a5f309bf",
+  "cards": {
+    "connections": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-22",
+      "seenCount": 0
+    },
+    "content": {
+      "easiness": 2.6,
+      "interval": 1,
+      "repetitions": 1,
+      "nextReview": "2026-05-23",
+      "seenCount": 1
+    },
+    "graph": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-25",
+      "seenCount": 0
+    }
+  },
+  "exercises": {
+    "01-medical-test.md": {
+      "easiness": 1.96,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-23",
+      "seenCount": 0
+    },
+    "bayes_update.py": {
+      "easiness": 2.6,
+      "interval": 1,
+      "repetitions": 1,
+      "nextReview": "2026-05-23",
+      "seenCount": 1
+    }
+  }
+}

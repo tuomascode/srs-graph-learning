@@ -1,0 +1,32 @@
+{
+  "edges": [
+    {
+      "source": "neural-networks",
+      "target": "probability"
+    },
+    {
+      "source": "neural-networks",
+      "target": "newtons-method"
+    }
+  ],
+  "nodes": {
+    "neural-networks": {
+      "position": {
+        "x": 16.5,
+        "y": 77.61969791513707
+      }
+    },
+    "newtons-method": {
+      "position": {
+        "x": 97.44615385075656,
+        "y": 24.5
+      }
+    },
+    "probability": {
+      "position": {
+        "x": 78.96093311726742,
+        "y": 131.7782529120082
+      }
+    }
+  }
+}

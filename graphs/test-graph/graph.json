@@ -1,0 +1,47 @@
+{
+  "learningComplete": true,
+  "edges": [
+    {
+      "source": "deep-learning",
+      "target": "algorithms"
+    }
+  ],
+  "nodes": {
+    "deep-learning": {
+      "position": {
+        "x": 27.5,
+        "y": 27.5
+      }
+    },
+    "neural-networks": {
+      "position": {
+        "x": 109.15377239805534,
+        "y": 79.85796697265235
+      }
+    },
+    "newtons-method": {
+      "position": {
+        "x": 25,
+        "y": 123.62556492505549
+      }
+    },
+    "probability": {
+      "position": {
+        "x": 52.102220210872986,
+        "y": 15
+      }
+    },
+    "algorithms": {
+      "position": {
+        "x": 192.5,
+        "y": 27.5
+      }
+    },
+    "pito": {
+      "position": {
+        "x": 27.5,
+        "y": 107.5
+      }
+    }
+  }
+}

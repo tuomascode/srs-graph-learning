@@ -1,0 +1,8 @@
+{
+  "learningComplete": true,
+  "edges": [
+    {"source": "term-one", "target": "term-two"},
+    {"source": "term-two", "target": "term-three"},
+    {"source": "term-one", "target": "term-three"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "id": "61aad01e-98f8-4c3b-8576-2fd838b79c5c",
+  "cards": {
+    "content": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-28"
+    }
+  },
+  "exercises": {
+    "01-define-term-one.md": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-28"
+    }
+  }
+}

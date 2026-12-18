@@ -1,0 +1,2 @@
+- Newton: $O(n^3)$ per step (Hessian computation + linear solve)
+- Gradient: $O(n)$ per step

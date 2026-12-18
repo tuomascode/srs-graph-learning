@@ -1,0 +1,12 @@
+{
+  "edges": [
+    {
+      "source": "random-variables",
+      "target": "bayes-theorem"
+    },
+    {
+      "source": "random-variables",
+      "target": "expectation"
+    }
+  ]
+}

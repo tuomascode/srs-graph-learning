@@ -1,0 +1,117 @@
+#left-node-panel .dash-markdown {
+    color: #cdd6f4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+#left-node-panel .dash-markdown h1,
+#left-node-panel .dash-markdown h2,
+#left-node-panel .dash-markdown h3,
+#left-node-panel .dash-markdown h4 {
+    color: #cba6f7;
+    margin: 1.2em 0 0.4em;
+    font-weight: 600;
+}
+
+#left-node-panel .dash-markdown h1 { font-size: 1.4em; }
+#left-node-panel .dash-markdown h2 { font-size: 1.2em; }
+#left-node-panel .dash-markdown h3 { font-size: 1.05em; }
+#left-node-panel .dash-markdown h4 { font-size: 0.95em; }
+
+#left-node-panel .dash-markdown p {
+    margin: 0 0 0.75em;
+}
+
+#left-node-panel .dash-markdown code {
+    background: #313244;
+    color: #f38ba8;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.88em;
+    font-family: "Fira Code", "Cascadia Code", "Consolas", monospace;
+}
+
+#left-node-panel .dash-markdown pre {
+    background: #181825;
+    border: 1px solid #313244;
+    border-radius: 5px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    margin: 0.75em 0;
+}
+
+#left-node-panel .dash-markdown pre code {
+    background: none;
+    color: #cdd6f4;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.85em;
+}
+
+#left-node-panel .dash-markdown ul,
+#left-node-panel .dash-markdown ol {
+    padding-left: 1.4em;
+    margin: 0 0 0.75em;
+}
+
+#left-node-panel .dash-markdown li {
+    margin-bottom: 0.3em;
+}
+
+#left-node-panel .dash-markdown blockquote {
+    border-left: 3px solid #45475a;
+    margin: 0.75em 0;
+    padding: 4px 12px;
+    color: #a6adc8;
+}
+
+#left-node-panel .dash-markdown table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.75em 0;
+    font-size: 0.9em;
+}
+
+#left-node-panel .dash-markdown th,
+#left-node-panel .dash-markdown td {
+    border: 1px solid #45475a;
+    padding: 5px 10px;
+    text-align: left;
+}
+
+#left-node-panel .dash-markdown th {
+    background: #313244;
+    color: #cba6f7;
+}
+
+#left-node-panel .dash-markdown a {
+    color: #89b4fa;
+    text-decoration: none;
+}
+
+#left-node-panel .dash-markdown a:hover {
+    text-decoration: underline;
+}
+
+#left-node-panel .dash-markdown hr {
+    border: none;
+    border-top: 1px solid #313244;
+    margin: 1em 0;
+}
+
+/* Drag handles for resizing the side panels (assets/panel_resize.js) */
+.km-resize-handle {
+    position: relative;
+    flex: 0 0 6px;
+    margin: 0 -3px;
+    z-index: 10;
+    cursor: col-resize;
+    background: transparent;
+    transition: background 0.15s;
+    touch-action: none;
+}
+.km-resize-handle-left { position: absolute; top: 0; right: 0; bottom: 0; width: 6px; margin: 0; }
+.km-resize-handle:hover,
+.km-resize-handle.km-active { background: rgba(203, 166, 247, 0.45); }
+body.km-resizing { cursor: col-resize !important; user-select: none; }

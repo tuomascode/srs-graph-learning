@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "77789201-96fc-4d7a-a582-2ff779a0c958",
+  "cards": {
+    "connections": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-22",
+      "seenCount": 0
+    },
+    "content": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-22",
+      "seenCount": 0
+    },
+    "graph": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-25",
+      "seenCount": 0
+    }
+  },
+  "exercises": {
+    "gradient_step.py": {
+      "easiness": 2.06,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-23",
+      "seenCount": 0
+    },
+    "01-gradient-step.md": {
+      "easiness": 1.96,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-05-23",
+      "seenCount": 0
+    }
+  }
+}

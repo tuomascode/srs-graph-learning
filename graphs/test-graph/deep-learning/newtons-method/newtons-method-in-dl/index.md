@@ -1,0 +1,2 @@
+- Usually not useful in dl
+- Motivates second-order methods (Newton–gradient hybrids) and conjugate gradient

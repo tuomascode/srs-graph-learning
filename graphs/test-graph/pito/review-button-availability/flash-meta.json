@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "3f9f207c-6338-41bc-bd68-d0ea5b540075",
+  "cards": {
+    "content": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-06-04",
+      "seenCount": 0
+    },
+    "graph": {
+      "easiness": 2.5,
+      "interval": 1,
+      "repetitions": 0,
+      "nextReview": "2026-06-04",
+      "seenCount": 0
+    }
+  },
+  "exercises": {}
+}
