@@ -7,7 +7,7 @@ name = "graph-app"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "dash>=2.17",
+    "dash>=4.5.2",
     "dash-cytoscape>=1.0",
     "filelock>=3.13",
     "numpy>=1.26",
