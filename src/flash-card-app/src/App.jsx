@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CardView } from "./components/card/CardView.jsx";
+import { CardView, cardKey } from "./components/card/CardView.jsx";
 import { DoneScreen } from "./components/DoneScreen.jsx";
 import { PrintView } from "./components/PrintView.jsx";
 import { ScopePicker } from "./components/ScopePicker.jsx";
@@ -303,7 +303,7 @@ function ReviewScreen({ nodes, scopes = [], edges = [], mode, initialLimit, newC
           newCardsToday={session.newCardsTodayCount}
         />
 
-        <CardView card={session.currentCard} onRate={session.rate} onSchedule={session.schedule} onReview={session.review} onReload={handleReload} allNodes={nodes} edges={edges} />
+        <CardView key={cardKey(session.currentCard)} card={session.currentCard} onRate={session.rate} onSchedule={session.schedule} onReview={session.review} onReload={handleReload} allNodes={nodes} edges={edges} />
       </div>
     </div>
   );
