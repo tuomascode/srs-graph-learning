@@ -141,13 +141,15 @@ function CardChrome({ card, onReload, children }) {
   );
 }
 
+// A new key remounts CardView, so every card (including a requeued or
+// reloaded one) starts face down. Resetting `flipped` in an effect instead
+// rendered the next card's answer for one frame before the reset.
+export function cardKey(card) {
+  return `${card.nodeId}|${card.cardType}|${card.requeueKey ?? 0}|${card.reloadKey ?? 0}`;
+}
+
 export function CardView({ card, onRate, onSchedule, onReview, onReload, allNodes, edges }) {
   const [flipped, setFlipped] = useState(false);
-
-  // Reset flip when card changes
-  useEffect(() => {
-    setFlipped(false);
-  }, [card.nodeId, card.cardType, card.requeueKey, card.reloadKey]);
 
   // Space to flip
   useEffect(() => {

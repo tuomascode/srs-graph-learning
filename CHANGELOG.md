@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - **Requires Node.js 22.12 or newer** (was 18). `./setup` now checks the version and stops with a clear message on older Node.
 - flash-card-app now runs on Vite 8 (from 5), with `@vitejs/plugin-react` 6 and Vitest 5. No change to features or the content format.
+- flash-card-app now runs on React 19 (from 18). No change to features or the content format.
+
+### Fixed
+
+- flash-card-app: after a rating, the next card no longer shows its answer for a moment before turning face down.
 
 ## [0.1.0]
 

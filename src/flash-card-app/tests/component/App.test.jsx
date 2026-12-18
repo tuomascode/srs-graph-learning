@@ -45,6 +45,10 @@ beforeEach(() => {
       const { nodeId, state: s } = JSON.parse(init.body);
       disk.nodes.find((n) => n.id === nodeId).flashCards.content = s;
     }
+    if (url.startsWith("/api/node-content?")) {
+      const nodeId = new URLSearchParams(url.split("?")[1]).get("nodeId");
+      return { ok: true, status: 200, json: async () => ({ content: `${nodeId} edited` }) };
+    }
     return { ok: true, status: 200, json: async () => ({}) };
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -73,7 +77,7 @@ describe("App — leaving a review session shows due counts from disk", () => {
     await startContentReview();
     expect(contentOption).toThrow();
     await rateGood();
-    await screen.findByText("b body");
+    await screen.findByText('What does "b" describe?');
 
     fireEvent.click(screen.getByRole("button", { name: "← Graphs" }));
 
@@ -84,7 +88,7 @@ describe("App — leaving a review session shows due counts from disk", () => {
   it("Mode mid-session refetches the graph", async () => {
     await startContentReview();
     await rateGood();
-    await screen.findByText("b body");
+    await screen.findByText('What does "b" describe?');
 
     fireEvent.click(screen.getByRole("button", { name: "Mode" }));
 
@@ -95,7 +99,7 @@ describe("App — leaving a review session shows due counts from disk", () => {
   it.each(["Change graph", "Change study mode"])("%s on the done screen refetches the graph", async (label) => {
     await startContentReview();
     await rateGood();
-    await screen.findByText("b body");
+    await screen.findByText('What does "b" describe?');
     await rateGood();
 
     fireEvent.click(await screen.findByRole("button", { name: label }));
@@ -103,6 +107,49 @@ describe("App — leaving a review session shows due counts from disk", () => {
     await vi.waitFor(() => expect(graphFetches()).toBe(2));
     await vi.waitFor(() => expect(screen.queryByText(/\d+ due/)).toBeNull());
     expect(contentOption()).toBeTruthy();
+  });
+});
+
+describe("App — the next card starts face down", () => {
+  it("never renders the next card's answer after a rating", async () => {
+    await startContentReview();
+    fireEvent.click(await screen.findByRole("button", { name: /Flip/ }));
+
+    // Record every DOM state, not just the settled one: a flip state carried
+    // over from the previous card shows the answer before an effect resets it.
+    let answerShown = false;
+    const observer = new MutationObserver(() => {
+      if (document.body.textContent.includes("b body")) answerShown = true;
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    fireEvent.click(screen.getByRole("button", { name: /^Good/ }));
+    await screen.findByText('What does "b" describe?');
+    observer.disconnect();
+
+    expect(answerShown).toBe(false);
+    expect(screen.getByRole("button", { name: /Flip/ })).toBeTruthy();
+  });
+
+  it("a card rated Bad comes back face down", async () => {
+    disk.nodes = [node("a")];
+    await startContentReview();
+    fireEvent.click(await screen.findByRole("button", { name: /Flip/ }));
+    expect(screen.getByText("a body")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Bad/ }));
+
+    expect(await screen.findByRole("button", { name: /Flip/ })).toBeTruthy();
+    expect(screen.queryByText("a body")).toBeNull();
+  });
+
+  it("reloading a card from disk turns it face down with the new content", async () => {
+    await startContentReview();
+    fireEvent.click(await screen.findByRole("button", { name: /Flip/ }));
+
+    fireEvent.click(screen.getByTitle("Reload content from disk"));
+
+    fireEvent.click(await screen.findByRole("button", { name: /Flip/ }));
+    expect(await screen.findByText("scope/a edited")).toBeTruthy();
   });
 });
 
