@@ -1,10 +1,9 @@
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
-import { resolve } from "path";
 import { defineConfig, loadEnv } from "vite";
 import { fsApiPlugin } from "./plugin/fs-api.mjs";
 
-const REPO_ROOT = resolve(__dirname, "../..");
+const REPO_ROOT = resolve(import.meta.dirname, "../..");
 
 export default defineConfig(({ mode }) => {
   // Load .env from the repo root (not the flash-card-app dir).
