@@ -23,9 +23,9 @@ function DueBadges({ byType }) {
   if (!anyDue) return <span className="text-xs text-slate-600">0 due</span>;
   return (
     <>
-      {byType.content > 0 && <span className="text-xs font-medium text-blue-300 bg-blue-900/40 rounded px-1.5 py-0.5">C:{byType.content}</span>}
-      {byType.exercises > 0 && <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded px-1.5 py-0.5">E:{byType.exercises}</span>}
-      {byType.graph > 0 && <span className="text-xs font-medium text-violet-300 bg-violet-900/40 rounded px-1.5 py-0.5">G:{byType.graph}</span>}
+      {byType.content > 0 && <span className="text-xs font-medium text-blue-300 bg-blue-900/40 rounded-sm px-1.5 py-0.5">C:{byType.content}</span>}
+      {byType.exercises > 0 && <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded-sm px-1.5 py-0.5">E:{byType.exercises}</span>}
+      {byType.graph > 0 && <span className="text-xs font-medium text-violet-300 bg-violet-900/40 rounded-sm px-1.5 py-0.5">G:{byType.graph}</span>}
     </>
   );
 }
@@ -116,7 +116,7 @@ export function ScopePicker({ scopes, nodes = [], today = todayString(), onPick 
               </span>
               {selectedGroups.size === 0 && (
                 totalDue > 0
-                  ? <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded px-1.5 py-0.5">{totalDue} due</span>
+                  ? <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded-sm px-1.5 py-0.5">{totalDue} due</span>
                   : <span className="text-xs text-slate-600">0 due</span>
               )}
             </div>
@@ -199,7 +199,7 @@ export function ScopePicker({ scopes, nodes = [], today = todayString(), onPick 
             </span>
             {confirmScopeDue !== null && (
               confirmScopeDue > 0
-                ? <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded px-1.5 py-0.5">{confirmScopeDue} due</span>
+                ? <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded-sm px-1.5 py-0.5">{confirmScopeDue} due</span>
                 : <span className="text-xs text-slate-600">0 due</span>
             )}
           </div>

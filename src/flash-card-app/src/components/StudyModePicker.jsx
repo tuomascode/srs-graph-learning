@@ -72,7 +72,7 @@ export function StudyModePicker({ scopeLabel, onPick, onBack, nodes = [], scopes
                 </span>
                 <div className="flex items-center gap-1.5">
                   {due > 0 && (
-                    <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded px-1.5 py-0.5">
+                    <span className="text-xs font-medium text-amber-300 bg-amber-900/40 rounded-sm px-1.5 py-0.5">
                       {due} due
                     </span>
                   )}

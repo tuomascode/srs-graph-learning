@@ -1,7 +1,7 @@
 import { MarkdownMath } from "./MarkdownMath.jsx";
 import { NotebookView } from "./NotebookView.jsx";
 
-const SCREEN_PAGE = "mx-auto mb-6 max-w-3xl min-h-[24rem] rounded-lg border border-slate-300 bg-white p-10 shadow";
+const SCREEN_PAGE = "mx-auto mb-6 max-w-3xl min-h-96 rounded-lg border border-slate-300 bg-white p-10 shadow-sm";
 
 function imageSrc(nodeId, filename) {
   return `/api/node-image?nodeId=${encodeURIComponent(nodeId)}&filename=${encodeURIComponent(filename)}`;
