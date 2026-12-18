@@ -47,7 +47,7 @@ Here the **map is the structure**. An edge `A → B` means "learn A before B", a
 
 ## Quickstart
 
-Prerequisites: [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11+, [Node.js](https://nodejs.org) 18+ with npm, and bash (Linux, macOS, or WSL on Windows).
+Prerequisites: [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11+, [Node.js](https://nodejs.org) 22.12+ with npm, and bash (Linux, macOS, or WSL on Windows).
 
 ```bash
 git clone https://github.com/tuomascode/srs-graph-learning.git

@@ -4,7 +4,7 @@ Thanks for your interest. This is a small personal project, so please open an is
 
 ## Setup
 
-You need uv, Python 3.11+, Node.js 18+ and bash.
+You need uv, Python 3.11+, Node.js 22.12+ and bash.
 
 ```bash
 uv sync --group dev                    # Python deps, including pytest
