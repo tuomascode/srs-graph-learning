@@ -12,7 +12,14 @@ updates:
     directory: /src/flash-card-app
     schedule:
       interval: weekly
+    # A package joins the first group that matches, so the families that must
+    # move together (peer dependencies) come before the catch-all group.
+    # These two groups also take major updates, as one PR per family.
     groups:
+      vite:
+        patterns: ["vite", "@vitejs/*", "vitest", "@vitest/*"]
+      react:
+        patterns: ["react", "react-dom"]
       npm-minor-and-patch:
         update-types: [minor, patch]
 
