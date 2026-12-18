@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Requires Node.js 22.12 or newer** (was 18). `./setup` now checks the version and stops with a clear message on older Node.
 - flash-card-app now runs on Vite 8 (from 5), with `@vitejs/plugin-react` 6 and Vitest 5. No change to features or the content format.
 - flash-card-app now runs on React 19 (from 18). No change to features or the content format.
+- flash-card-app now uses Tailwind CSS 4 (from 3); `tailwind.config.js` is gone (configuration lives in `src/index.css`) and `autoprefixer` is no longer needed. Screens look the same apart from 1–2 px spacing normalisations in Tailwind 4's base styles.
 
 ### Fixed
 

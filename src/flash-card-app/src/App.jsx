@@ -116,7 +116,7 @@ function Phases({ reviewDate, onReviewDateChange }) {
   );
 
   const pastDayPicker = (
-    <label className="fixed bottom-[8.5rem] right-6 flex items-center gap-2 rounded-full bg-slate-800 border border-slate-700 px-4 py-2 text-xs font-medium text-slate-400 shadow-lg">
+    <label className="fixed bottom-34 right-6 flex items-center gap-2 rounded-full bg-slate-800 border border-slate-700 px-4 py-2 text-xs font-medium text-slate-400 shadow-lg">
       📅 Review as of
       <input
         type="date"
@@ -126,7 +126,7 @@ function Phases({ reviewDate, onReviewDateChange }) {
           const d = e.target.value;
           onReviewDateChange(d && d < todayString() ? d : null);
         }}
-        className="rounded bg-slate-900 px-1 text-slate-200 [color-scheme:dark]"
+        className="rounded-sm bg-slate-900 px-1 text-slate-200 scheme-dark"
       />
     </label>
   );

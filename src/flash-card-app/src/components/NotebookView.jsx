@@ -4,10 +4,10 @@ import { MarkdownMath } from "./MarkdownMath.jsx";
 
 function Output({ out, invert }) {
   if (out.kind === "image") {
-    return <img src={out.src} alt="cell output" className="max-w-full rounded bg-white" />;
+    return <img src={out.src} alt="cell output" className="max-w-full rounded-sm bg-white" />;
   }
   const color = out.kind === "error" ? (invert ? "text-red-300" : "text-red-700") : (invert ? "text-slate-300" : "text-slate-800");
-  return <pre className={`whitespace-pre-wrap break-words font-mono text-xs ${color}`}>{out.text}</pre>;
+  return <pre className={`whitespace-pre-wrap wrap-break-word font-mono text-xs ${color}`}>{out.text}</pre>;
 }
 
 export function NotebookView({ nodeId, filename, invert = true }) {
@@ -42,7 +42,7 @@ export function NotebookView({ nodeId, filename, invert = true }) {
                 <span className={`w-12 shrink-0 pt-2 text-right font-mono text-xs ${muted}`}>
                   [{cell.executionCount ?? " "}]
                 </span>
-                <pre className={`min-w-0 flex-1 whitespace-pre-wrap break-words rounded border p-2 font-mono text-xs ${codeBox}`}>
+                <pre className={`min-w-0 flex-1 whitespace-pre-wrap wrap-break-word rounded-sm border p-2 font-mono text-xs ${codeBox}`}>
                   {cell.source}
                 </pre>
               </div>

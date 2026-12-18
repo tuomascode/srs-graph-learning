@@ -20,7 +20,7 @@ const CHIP_COLORS = {
 function DueChip({ label, count, color }) {
   const c = CHIP_COLORS[color];
   return (
-    <span className={`text-xs font-medium rounded px-1.5 py-0.5 ${count > 0 ? c.active : c.muted}`}>
+    <span className={`text-xs font-medium rounded-sm px-1.5 py-0.5 ${count > 0 ? c.active : c.muted}`}>
       {label} {count}
     </span>
   );

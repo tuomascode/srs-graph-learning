@@ -9,7 +9,7 @@ export function SettingsBar({ dailyLimit, onChange, remaining, newCardsToday }) 
             type="button"
             onClick={() => onChange(dailyLimit - 1)}
             disabled={dailyLimit <= 1}
-            className="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 disabled:opacity-30 font-bold leading-none"
+            className="w-6 h-6 rounded-sm bg-slate-700 hover:bg-slate-600 disabled:opacity-30 font-bold leading-none"
           >
             −
           </button>
@@ -17,7 +17,7 @@ export function SettingsBar({ dailyLimit, onChange, remaining, newCardsToday }) 
           <button
             type="button"
             onClick={() => onChange(dailyLimit + 1)}
-            className="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 font-bold leading-none"
+            className="w-6 h-6 rounded-sm bg-slate-700 hover:bg-slate-600 font-bold leading-none"
           >
             +
           </button>
