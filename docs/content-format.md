@@ -110,7 +110,7 @@ Review state for one node, written by the flash-card app after each rating. It i
 ```
 
 - `cards.content` holds the SM-2 state of the node's card, for content and exercise nodes alike. Exercise cards are never rescheduled for the same day.
-- `cards.graph` is used only in a scope's own folder (the one whose `graph.json` has `learningComplete`). It schedules the scope's **graph card**, reviewed in Graphs mode: the card asks you to draw the sub-map from memory, and flipping shows the real one.
+- `cards.graph` holds the state of a scope's **graph card** (draw the whole sub-map from memory, then flip to compare). Graph study is currently switched off (`GRAPH_STUDY_ENABLED` in `src/flash-card-app/src/lib/config.js`), so nothing is reviewed from it, but the app still creates the entry and keeps it in the format.
 - `easiness`, `interval` (days), `repetitions` and `nextReview` (`YYYY-MM-DD`) are the SM-2 state. `seenCount` counts reviews; `introducedOn` is the day the card was first reviewed, which the daily new-card limit uses.
 - `exercises` is a legacy field kept for compatibility. Nothing new writes to it.
 
